@@ -25,7 +25,12 @@ def main() -> None:
     torch.backends.cudnn.allow_tf32 = False
     torch.set_default_dtype(torch.float32)
     run_pair(
-        args.output, "cuda", adam_seconds=protocol["adam_seconds"], total_seconds=1800, marks=MARKS
+        args.output,
+        "cuda",
+        adam_seconds=protocol["adam_seconds"],
+        total_seconds=1800,
+        marks=MARKS,
+        point_count=protocol["interior_points"],
     )
 
 
