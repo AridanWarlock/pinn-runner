@@ -61,6 +61,10 @@ def validate_arm(arm: Json, constraints: str, spec: CaseSpec) -> None:
 
 
 def plan(manifest: Json, *, details: bool = False) -> Json:
+    if manifest.get("contract") == 9:
+        from .nir_robin import plan as nir_plan
+
+        return nir_plan(manifest)
     if manifest.get("contract") == 8:
         from .public_prediction import plan as public_plan
 

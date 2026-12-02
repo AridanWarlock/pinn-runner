@@ -86,6 +86,10 @@ def load_manifest(path: Path) -> Json:
 
 
 def validate_manifest(manifest: Json, base: Path) -> Json:
+    if manifest.get("contract") == 9:
+        from .nir_robin import validate as nir_validate
+
+        return nir_validate(manifest)
     if manifest.get("contract") == 8:
         from .public_prediction import validate as public_validate
 
