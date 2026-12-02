@@ -1,0 +1,8 @@
+{
+  "contract": 9,
+  "kind": "nir-robin-equal-time",
+  "registration": "prospective",
+  "revision": "cd091d18077ae492942cf2946468e78837d3d603",
+  "adam_seconds": 1200,
+  "interior_points": 8192
+}
